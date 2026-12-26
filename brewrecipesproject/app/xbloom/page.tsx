@@ -6,6 +6,7 @@ import Tilt from '../components/Tilt'
 export const metadata: Metadata = {
   title: 'وصفات xBloom | قَطرة',
   description: 'وصفات مصوّرة مضبوطة لمكينة xBloom Studio، كل وصفة تفتح مباشرة في تطبيق xBloom.',
+  alternates: { canonical: '/xbloom' },
 }
 
 export default function XbloomPage() {

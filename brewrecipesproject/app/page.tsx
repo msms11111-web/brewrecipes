@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { getAllRecipes } from '@/lib/recipes';
@@ -9,6 +10,7 @@ import RecipeCard from './components/RecipeCard';
 import RatioLab from './components/RatioLab';
 import IllustratedRecipeGallery from './components/IllustratedRecipeGallery';
 
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 export const dynamic = 'force-dynamic';
 
 /** وصفة واحدة لكل أداة في الواجهة (الأقدم أولًا) حتى تختلف الأشكال والألوان */

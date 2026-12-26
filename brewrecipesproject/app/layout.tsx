@@ -6,6 +6,7 @@ import { Toaster } from "sonner";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { LanguageProvider } from "./components/LanguageProvider";
 import SiteFrame from "./components/SiteFrame";
+import { SITE_URL } from "@/lib/site";
 
 const alexandria = Alexandria({
   subsets: ["arabic", "latin"],
@@ -20,14 +21,10 @@ const plexArabic = IBM_Plex_Sans_Arabic({
   display: "swap",
 });
 
-// رابط الإنتاج من Vercel تلقائيًا إن لم يُضبط NEXT_PUBLIC_SITE_URL، حتى تعمل صورة المشاركة
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
 const description = "وصفات قهوة مختصة بمقادير محسوبة: V60 وكيمكس وكاليتا وأوريغامي وإسبريسو وكولد برو، وبطاقات جاهزة لمكينة xBloom.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: "قَطرة | وصفات القهوة المختصة",
   description,
   openGraph: { type: "website", locale: "ar_SA", siteName: "قَطرة", title: "قَطرة | وصفات القهوة المختصة", description, images: [{ url: "/og-image.jpg", width: 1200, height: 630 }] },

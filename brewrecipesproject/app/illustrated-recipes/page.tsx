@@ -4,6 +4,7 @@ import IllustratedRecipeGallery from '@/app/components/IllustratedRecipeGallery'
 export const metadata: Metadata = {
   title: 'بطاقات القهوة المصوّرة | قَطرة',
   description: 'بطاقات وصفات V60 مصوّرة لمحاصيل كوستاريكا فاطمة والبيرو لونيا غراندي وكولومبيا بيانيس.',
+  alternates: { canonical: '/illustrated-recipes' },
 };
 
 export default function IllustratedRecipesPage() {

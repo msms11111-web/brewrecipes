@@ -6,6 +6,7 @@ import { worldStyle, type WorldName } from '@/lib/worlds';
 export const metadata: Metadata = {
   title: 'أكاديمية التحضير | قَطرة',
   description: 'دروس عملية عن الطحن ونسبة الماء والبن والحرارة وخطوات التقطير.',
+  alternates: { canonical: '/academy' },
 };
 const topics: { world: WorldName; title: string; icon: typeof Coffee; summary: string; points: string[] }[] = [
   {world:'cocoa', title:'كيف تختار درجة الطحن؟', icon: SlidersHorizontal, summary:'الطحن الناعم يبطئ تدفق الماء عادةً، والخشن يسرّعه؛ لكن شكل الأداة وطريقة الصب مهمان أيضًا.', points:['ابدأ بدرجة الطحن المذكورة في الوصفة.','إذا كان التصريف بطيئًا جدًا جرّب درجة أخشن قليلًا.','غيّر متغيرًا واحدًا كل مرة حتى تعرف سبب الاختلاف.']},
