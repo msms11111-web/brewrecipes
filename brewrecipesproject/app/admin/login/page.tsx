@@ -40,7 +40,7 @@ export default function AdminLoginPage() {
     <div className="min-h-screen flex items-center justify-center px-6 bg-[var(--panel-dark-soft)]">
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
-          <div className="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-[var(--primary)] to-[oklch(55%_0.09_85)] flex items-center justify-center mb-5">
+          <div className="mx-auto w-16 h-16 rounded-2xl bg-[var(--primary)] flex items-center justify-center mb-5">
             <Coffee className="w-8 h-8 text-[var(--primary-foreground)]" />
           </div>
           <h1 className="text-3xl font-bold tracking-tight text-white">لوحة تحكم المدير</h1>
@@ -68,7 +68,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 rounded-xl bg-gradient-to-br from-[var(--primary)] to-[oklch(60%_0.1_80)] text-[var(--primary-foreground)] font-semibold flex items-center justify-center gap-2 disabled:opacity-60 transition-opacity"
+            className="w-full py-3.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold flex items-center justify-center gap-2 disabled:opacity-60 transition-opacity"
           >
             {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'دخول لوحة التحكم'}
           </button>

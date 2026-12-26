@@ -34,7 +34,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const SidebarContent = (
     <div className="flex flex-col h-full">
       <Link href="/admin" className="flex items-center gap-3 px-6 py-6 border-b border-[var(--admin-border)]">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--primary)] to-[oklch(55%_0.09_85)] flex items-center justify-center">
+        <div className="w-10 h-10 rounded-xl bg-[var(--primary)] flex items-center justify-center">
           <Coffee className="w-5 h-5 text-[var(--primary-foreground)]" />
         </div>
         <div>

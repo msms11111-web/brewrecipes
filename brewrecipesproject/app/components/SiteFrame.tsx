@@ -15,9 +15,10 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="q-public-shell min-h-screen flex flex-col">
+    <div className="q-shell">
       <Navbar />
-      <main className="flex-1">{children}</main>
+      {/* محتوى الصفحات عربي فقط؛ زر اللغة يغيّر التنقل والتذييل */}
+      <main dir="rtl" lang="ar">{children}</main>
       <Footer />
     </div>
   );

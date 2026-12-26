@@ -1,55 +1,52 @@
 @import "tailwindcss";
 
 :root {
-  /* قَطرَة — Dark Green & Gold Theme (Default) */
-  --background: oklch(23% 0.045 160);
-  --foreground: oklch(95% 0.015 95);
-  --card: oklch(30% 0.05 85);
-  --card-foreground: oklch(96% 0.015 95);
-  --primary: oklch(72% 0.11 85);
-  --primary-foreground: oklch(20% 0.04 160);
-  --secondary: oklch(29% 0.04 150);
-  --accent: oklch(62% 0.14 45);
-  --accent-soft: oklch(70% 0.1 60);
-  --muted: oklch(28% 0.04 155);
-  --muted-foreground: oklch(78% 0.02 110);
-  --border: oklch(37% 0.045 110);
-  --input: oklch(28% 0.045 150);
-  --ring: oklch(62% 0.14 45);
+  --background: #F1F4F0;
+  --foreground: #10271E;
+  --card: #FFFFFF;
+  --card-foreground: #10271E;
+  --primary: #0F4A36;
+  --primary-foreground: #F3FBF6;
+  --secondary: #E3E9E2;
+  --accent: #C93A20;
+  --accent-soft: #F6B7A6;
+  --muted: #E9EEE8;
+  --muted-foreground: #4F6158;
+  --border: #D3DCD3;
+  --input: #FFFFFF;
+  --ring: #0F4A36;
 
-  /* deep panels (hero / featured recipe) */
-  --panel-dark: oklch(16% 0.035 160);
-  --panel-dark-soft: oklch(22% 0.04 155);
-  --panel-dark-foreground: oklch(96% 0.01 90);
-  --panel-dark-muted: oklch(80% 0.015 100);
+  --panel-dark: #0B2219;
+  --panel-dark-soft: #143226;
+  --panel-dark-foreground: #F0F7F2;
+  --panel-dark-muted: #A9BDB2;
 
   --radius: 18px;
-  --shadow-luxe: 0 24px 60px -20px rgba(0, 0, 0, 0.5);
+  --shadow-luxe: 0 24px 50px -24px rgb(8 34 24 / 0.35);
 }
 
 .dark {
-  /* قَطرَة — Dark Green & Gold Theme (Night) */
-  --background: oklch(15% 0.035 160);
-  --foreground: oklch(94% 0.015 95);
-  --card: oklch(24% 0.045 85);
-  --card-foreground: oklch(95% 0.015 95);
-  --primary: oklch(74% 0.11 85);
-  --primary-foreground: oklch(16% 0.035 160);
-  --secondary: oklch(23% 0.035 150);
-  --accent: oklch(66% 0.14 48);
-  --accent-soft: oklch(52% 0.1 55);
-  --muted: oklch(21% 0.035 155);
-  --muted-foreground: oklch(75% 0.02 110);
-  --border: oklch(29% 0.04 110);
-  --input: oklch(21% 0.04 150);
-  --ring: oklch(66% 0.14 48);
+  --background: #0B1A14;
+  --foreground: #EAF2EC;
+  --card: #13271E;
+  --card-foreground: #EAF2EC;
+  --primary: #7FD3AE;
+  --primary-foreground: #06231A;
+  --secondary: #1B3328;
+  --accent: #FF8468;
+  --accent-soft: #6B2F22;
+  --muted: #162C22;
+  --muted-foreground: #A3B8AD;
+  --border: #274436;
+  --input: #0F2119;
+  --ring: #7FD3AE;
 
-  --panel-dark: oklch(11% 0.03 160);
-  --panel-dark-soft: oklch(17% 0.035 155);
-  --panel-dark-foreground: oklch(96% 0.01 90);
-  --panel-dark-muted: oklch(80% 0.015 100);
+  --panel-dark: #07120D;
+  --panel-dark-soft: #10231A;
+  --panel-dark-foreground: #EAF2EC;
+  --panel-dark-muted: #A3B8AD;
 
-  --shadow-luxe: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+  --shadow-luxe: 0 24px 50px -20px rgb(0 0 0 / 0.7);
 }
 
 /* Premium Typography & RTL Support */
@@ -63,63 +60,13 @@ body {
 }
 
 h1, h2, h3, h4 {
-  font-family: var(--font-heading), 'Tajawal', sans-serif;
+  font-family: var(--font-heading), 'Alexandria', sans-serif;
   font-weight: 800;
   letter-spacing: normal;
 }
 
 .font-heading {
-  font-family: var(--font-heading), 'Tajawal', sans-serif;
-}
-
-/* قَطرَة — drip animations */
-@keyframes dripFall {
-  0% { transform: translateY(-8px); opacity: 0; }
-  15% { opacity: 1; }
-  85% { opacity: 1; }
-  100% { transform: translateY(680px); opacity: 0; }
-}
-
-@keyframes dripFallShort {
-  0% { transform: translateY(-8px); opacity: 0; }
-  15% { opacity: 1; }
-  85% { opacity: 1; }
-  100% { transform: translateY(220px); opacity: 0; }
-}
-
-.drip-line {
-  background: repeating-linear-gradient(
-    to bottom,
-    oklch(70% 0.1 60 / 0.5) 0 6px,
-    transparent 6px 14px
-  );
-}
-
-.img-placeholder {
-  background: repeating-linear-gradient(
-    115deg,
-    oklch(33% 0.05 88) 0 14px,
-    oklch(38% 0.055 85) 14px 28px
-  );
-}
-
-/* Luxury helpers */
-.text-gold-gradient {
-  background: linear-gradient(120deg, oklch(75% 0.12 55) 0%, oklch(58% 0.14 45) 45%, oklch(48% 0.12 45) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.hero-coffee {
-  background:
-    radial-gradient(ellipse at 50% 0%, oklch(70% 0.1 60 / 0.14), transparent 55%),
-    linear-gradient(160deg, oklch(22% 0.045 158) 0%, oklch(16% 0.035 160) 45%, oklch(13% 0.03 162) 100%);
-}
-
-.divider-gold {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  font-family: var(--font-heading), 'Alexandria', sans-serif;
 }
 
 @layer components {

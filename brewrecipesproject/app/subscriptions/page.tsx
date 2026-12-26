@@ -1,10 +1,17 @@
 "use client";
 
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Check, Crown, Sparkles, ArrowUpLeft, ShieldCheck, Coffee, CircleCheck } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAppStore, useHydrated } from '@/lib/app-store';
+import { worldStyle, type WorldName } from '@/lib/worlds';
+import Tilt from '../components/Tilt';
+import QatraMark from '../components/QatraMark';
+
+const plans: { id: 'monthly' | 'yearly'; name: string; price: string; unit: string; note: string; world: WorldName }[] = [
+  { id: 'monthly', name: 'الشهرية', price: '29', unit: 'ر.س في الشهر', note: 'توقفها متى شئت', world: 'leaf' },
+  { id: 'yearly', name: 'السنوية', price: '278', unit: 'ر.س في السنة', note: 'أوفر بنحو 20% من الشهرية', world: 'berry' },
+];
 
 const features = [
   'الوصول إلى الوصفات المتاحة في المكتبة',
@@ -31,50 +38,26 @@ export default function SubscriptionsPage() {
   const handleCancel = () => { cancelSubscription(); toast.info('تم إلغاء الاشتراك التجريبي'); };
 
   return (
-    <main className="sg-membership">
-      <header className="sg-membership-hero">
-        <div className="sg-container sg-membership-hero-inner">
-          <span className="sg-eyebrow">QATRA / MEMBERSHIP EXPERIENCE</span>
-          <div className="sg-membership-emblem"><Crown size={37} strokeWidth={1.2}/></div>
-          <h1>مساحة أوسع<br/><em>لعالم من التفاصيل.</em></h1>
-          <p>جرّب تجربة العضوية، واطّلع على الأسعار النموذجية ومزاياها. الدفع الحقيقي غير متاح حاليًا.</p>
-          <span className="sg-membership-demo"><ShieldCheck size={16}/> وضع تجريبي — لا يتم تحصيل مبالغ</span>
+    <section className="section page-top">
+      <div className="wrap">
+        <header className="page-head"><h1>عضوية قَطرة</h1><p>بطاقة واحدة تفتح كل الوصفات. الأسعار نموذجية والدفع غير مفعّل بعد، فالتفعيل هنا للتجربة ولا يُخصم منك شيء.</p></header>
+        {active && (
+          <div className="active-plan"><span><Check size={19} /> عضويتك {subscription === 'monthly' ? 'الشهرية' : 'السنوية'} التجريبية فعّالة{subscriptionEndsAt && ` حتى ${new Date(subscriptionEndsAt).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn')}`}</span><button type="button" className="link2" onClick={handleCancel}>إلغاء</button></div>
+        )}
+        <div className="plans">
+          {plans.map((p) => {
+            const on = hydrated && subscription === p.id;
+            return (
+              <div key={p.id} className="plan">
+                <Tilt className="mcard" style={worldStyle(p.world)}><div className="mcard-face"><QatraMark size={46} /><h2>{p.name}</h2><p><strong>{p.price}</strong> {p.unit}</p></div></Tilt>
+                <p className="plan-note">{p.note}</p>
+                <button type="button" className="btn2" disabled={on} onClick={() => handleSubscribe(p.id)}>{on ? 'عضويتك الحالية' : `فعّل ${p.name} تجريبيًا`}</button>
+              </div>
+            );
+          })}
+          <ul className="perks">{features.map((f) => <li key={f}><Check size={19} /> {f}</li>)}</ul>
         </div>
-      </header>
-
-      <section className="sg-membership-content">
-        <div className="sg-container">
-          {active && <div className="sg-active-plan">
-            <span><CircleCheck size={20}/> خطتك التجريبية النشطة: <strong>{subscription==='monthly'?'الشهرية':'السنوية'}</strong>{subscriptionEndsAt&&<small> · حتى {new Date(subscriptionEndsAt).toLocaleDateString('ar-SA')}</small>}</span>
-            <button type="button" onClick={handleCancel}>إلغاء التجربة</button>
-          </div>}
-          <div className="sg-plan-head"><span className="sg-eyebrow">CHOOSE YOUR RITUAL</span><h2>اختر المسار المناسب لك.</h2><p>الأسعار المعروضة نموذجية وليست عملية شراء فعلية. كل خطة يمكن تفعيلها تجريبيًا دون خصم.</p></div>
-          <div className="sg-plan-grid">
-            <article className="sg-plan">
-              <span className="sg-plan-label">MONTHLY ACCESS</span>
-              <div className="sg-plan-icon"><Coffee size={30} strokeWidth={1.3}/></div>
-              <h3>العضوية الشهرية</h3>
-              <p>خيار مرن للتجربة والتعلّم.</p>
-              <div className="sg-plan-price"><strong>٢٩</strong><span>ر.س / شهريًا</span></div>
-              <div className="sg-plan-line"/>
-              <ul>{features.map(f=><li key={f}><Check size={16}/>{f}</li>)}</ul>
-              <button type="button" className="sg-plan-action" disabled={hydrated&&subscription==='monthly'} onClick={()=>handleSubscribe('monthly')}>{hydrated&&subscription==='monthly'?'الخطة الحالية':'تجربة الاشتراك الشهري'} <ArrowUpLeft size={18}/></button>
-            </article>
-            <article className="sg-plan sg-plan-premium">
-              <div className="sg-plan-flag"><Sparkles size={15}/> الأكثر توفيرًا في النموذج</div>
-              <span className="sg-plan-label">YEARLY ACCESS</span>
-              <div className="sg-plan-icon"><Crown size={30} strokeWidth={1.3}/></div>
-              <h3>العضوية السنوية</h3>
-              <p>تجربة ممتدة ضمن نظام قَطرة.</p>
-              <div className="sg-plan-price"><strong>٢٧٨</strong><span>ر.س / سنويًا</span></div>
-              <div className="sg-plan-line"/>
-              <ul>{features.map(f=><li key={f}><Check size={16}/>{f}</li>)}<li><Check size={16}/> أقل بنحو 20% من تكلفة 12 شهرًا</li></ul>
-              <button type="button" className="sg-plan-action" disabled={hydrated&&subscription==='yearly'} onClick={()=>handleSubscribe('yearly')}>{hydrated&&subscription==='yearly'?'الخطة الحالية':'تجربة الاشتراك السنوي'} <ArrowUpLeft size={18}/></button>
-            </article>
-          </div>
-          <p className="sg-plan-disclaimer">المصادقة والاشتراكات والدفع في المشروع ما زالت بوضع تجريبي. هذه الواجهة لا تجمع بيانات بطاقات مصرفية ولا تُجري مدفوعات. راجع <Link href="/store">الوصفات المتاحة</Link> مباشرة.</p>
-        </div>
-      </section>
-    </main>
+      </div>
+    </section>
   );
 }

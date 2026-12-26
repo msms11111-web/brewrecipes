@@ -4,10 +4,11 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useTheme } from 'next-themes';
-import { Heart, Menu, X, Moon, Sun, UserRound, LogOut, ArrowUpLeft } from 'lucide-react';
+import { Heart, LogOut, Menu, Moon, Sun, UserRound, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { useLanguage } from './LanguageProvider';
 import { useAppStore, useHydrated } from '@/lib/app-store';
+import QatraMark from './QatraMark';
 
 export default function Navbar() {
   const { t, language, setLanguage } = useLanguage();
@@ -15,34 +16,52 @@ export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const hydrated = useHydrated();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [profileOpen, setProfileOpen] = useState(false);
-  const user = useAppStore(s => s.user);
-  const logout = useAppStore(s => s.logout);
-  const currentUser = hydrated ? user : null;
+  const [open, setOpen] = useState(false);
+  const [profile, setProfile] = useState(false);
+  const user = useAppStore((s) => s.user);
+  const logout = useAppStore((s) => s.logout);
+  const me = hydrated ? user : null;
+  const ar = language === 'ar';
   const links = [
-    { href: '/', label: t('home') },
-    { href: '/store', label: language === 'ar' ? 'الوصفات' : 'Recipes' },
-    { href: '/illustrated-recipes', label: language === 'ar' ? 'وصفات مصوّرة' : 'Illustrated' },
-    { href: '/signature', label: language === 'ar' ? 'التجربة' : 'Signature' },
-    { href: '/xbloom', label: t('xbloom') },
-    { href: '/academy', label: language === 'ar' ? 'تعلّم' : 'Learn' },
-    { href: '/subscriptions', label: t('subscriptions') },
+    { href: '/store', label: t('recipes') },
+    { href: '/xbloom', label: 'xBloom' },
+    { href: '/illustrated-recipes', label: ar ? 'البطاقات' : 'Cards' },
+    { href: '/academy', label: ar ? 'تعلّم' : 'Learn' },
+    { href: '/subscriptions', label: ar ? 'العضوية' : 'Membership' },
+    ...(me?.role === 'admin' ? [{ href: '/admin', label: ar ? 'الإدارة' : 'Admin' }] : []),
   ];
-  const doLogout = () => { logout(); setProfileOpen(false); toast.success('تم تسجيل الخروج'); router.push('/'); };
-  const linkClass = (href:string) => 'q-nav-link' + (pathname === href ? ' q-nav-active' : '');
-  return <header className="q-site-header">
-    <div className="q-wrap q-nav-row">
-      <Link href="/" aria-label="قَطرة - الرئيسية" className="q-logo q-signature-logo"><svg className="q-signature-mark" viewBox="0 0 76 88" fill="none" aria-hidden="true"><path d="M39 4C33 19 12 38 12 54C12 72 24 83 39 83C56 83 67 72 67 55C67 38 46 17 39 4Z" stroke="currentColor" strokeWidth="3"/><path d="M38 20C34 32 22 44 22 55C22 68 30 73 38 73C46 73 52 69 53 59" stroke="currentColor" strokeWidth="2" opacity=".65"/><circle cx="47" cy="49" r="11" fill="currentColor"/></svg><span>قَطرة<small>QATRA SIGNATURE</small></span></Link>
-      <nav className="q-desktop-nav" aria-label="التصفح الرئيسي">{links.map(link=><Link key={link.href} className={linkClass(link.href)} href={link.href}>{link.label}</Link>)}{currentUser?.role==='admin'&&<Link href="/admin" className={linkClass('/admin')}>الإدارة</Link>}</nav>
-      <div className="q-nav-actions">
-        <button type="button" className="q-icon-btn q-lang-switch" onClick={()=>setLanguage(language==='ar'?'en':'ar')} aria-label="تبديل اللغة">{language.toUpperCase()}</button>
-        <Link href="/favorites" className="q-icon-btn" aria-label={t('favorites')} title={t('favorites')}><Heart size={19}/></Link>
-        <button className="q-icon-btn" type="button" onClick={()=>setTheme(resolvedTheme==='dark'?'light':'dark')} aria-label="تبديل المظهر">{hydrated&&resolvedTheme==='dark'?<Sun size={19}/>:<Moon size={19}/>}</button>
-        {currentUser ? <div className="relative"><button className="q-nav-user" onClick={()=>setProfileOpen(!profileOpen)} type="button" aria-expanded={profileOpen}><UserRound size={17}/><span className="q-desktop-only">{currentUser.name}</span></button>{profileOpen&&<div className="q-profile-menu"><Link onClick={()=>setProfileOpen(false)} href="/profile">حسابي</Link><Link onClick={()=>setProfileOpen(false)} href="/favorites">المفضلة</Link><button type="button" onClick={doLogout}><LogOut size={15}/> خروج</button></div>}</div>:<Link href="/login" className="q-login">{t('login')} <ArrowUpLeft size={15}/></Link>}
-        <button type="button" onClick={()=>setMenuOpen(!menuOpen)} className="q-icon-btn q-mobile-menu" aria-label="فتح القائمة" aria-expanded={menuOpen}>{menuOpen?<X size={21}/>:<Menu size={21}/>}</button>
+  const close = () => { setOpen(false); setProfile(false); };
+  const signOut = () => { logout(); close(); toast.success('تم تسجيل الخروج'); router.push('/'); };
+  const current = (href: string) => (pathname?.startsWith(href) ? 'page' as const : undefined);
+
+  return (
+    <header className="nav">
+      <div className="nav-bar">
+        <Link href="/" className="nav-logo" aria-label={ar ? 'قَطرة، الرئيسية' : 'Qatra home'} onClick={close}><QatraMark /><span>قَطرة</span></Link>
+        <nav className="nav-links" aria-label={ar ? 'التنقل الرئيسي' : 'Main'}>
+          {links.map((l) => <Link key={l.href} href={l.href} aria-current={current(l.href)}>{l.label}</Link>)}
+        </nav>
+        <div className="nav-tools">
+          <button type="button" className="ico nav-lang" onClick={() => setLanguage(ar ? 'en' : 'ar')} aria-label={ar ? 'Switch to English' : 'التبديل إلى العربية'}>{ar ? 'EN' : 'ع'}</button>
+          <button type="button" className="ico" onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')} aria-label={ar ? 'تبديل الوضع الليلي' : 'Toggle dark mode'}>{hydrated && resolvedTheme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}</button>
+          <Link href="/favorites" className="ico" aria-label={t('favorites')} onClick={close}><Heart size={19} /></Link>
+          {me ? (
+            <div className="nav-me">
+              <button type="button" className="ico" aria-expanded={profile} aria-label={me.name} onClick={() => setProfile(!profile)}><UserRound size={19} /></button>
+              {profile && <div className="nav-pop"><strong>{me.name}</strong><Link href="/profile" onClick={close}>{ar ? 'حسابي' : t('profile')}</Link><button type="button" onClick={signOut}><LogOut size={16} /> {t('logout')}</button></div>}
+            </div>
+          ) : <Link href="/login" className="nav-login">{ar ? 'دخول' : t('login')}</Link>}
+          <button type="button" className="ico nav-burger" aria-expanded={open} aria-label={ar ? 'القائمة' : 'Menu'} onClick={() => setOpen(!open)}>{open ? <X size={21} /> : <Menu size={21} />}</button>
+        </div>
       </div>
-    </div>
-    {menuOpen&&<nav className="q-mobile-nav" aria-label="قائمة الجوال"><div className="q-wrap">{links.map(link=><Link key={link.href} href={link.href} onClick={()=>setMenuOpen(false)} className={linkClass(link.href)}>{link.label}</Link>)}{currentUser?.role==='admin'&&<Link href="/admin" onClick={()=>setMenuOpen(false)}>الإدارة</Link>}{!currentUser&&<Link href="/register" onClick={()=>setMenuOpen(false)}>{t('register')}</Link>}</div></nav>}
-  </header>;
+      {open && (
+        <nav className="nav-sheet" aria-label={ar ? 'قائمة الجوال' : 'Mobile'}>
+          {links.map((l) => <Link key={l.href} href={l.href} onClick={close} aria-current={current(l.href)}>{l.label}</Link>)}
+          {!me && <Link href="/login" onClick={close}>{t('login')}</Link>}
+          {!me && <Link href="/register" onClick={close}>{t('register')}</Link>}
+          <button type="button" onClick={() => { setLanguage(ar ? 'en' : 'ar'); close(); }}>{ar ? 'English' : 'العربية'}</button>
+        </nav>
+      )}
+    </header>
+  );
 }

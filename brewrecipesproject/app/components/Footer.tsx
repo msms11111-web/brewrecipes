@@ -2,17 +2,26 @@
 
 import Link from 'next/link';
 import { useLanguage } from './LanguageProvider';
+import QatraMark from './QatraMark';
 
 export default function Footer() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const ar = language === 'ar';
   return (
-    <footer className="q-footer">
-      <div className="q-wrap">
-        <div className="q-footer-grid">
-          <div className="q-footer-brand"><div className="q-footer-crest"><span>قَطرة</span><small>QATRA / SIGNATURE</small></div><p>كل قطرة تحكي طقسًا. وصفات وطقوس تحضير تتقاطع فيها الحِرفية مع المعرفة.</p><Link href="/signature" className="q-footer-journey">استكشف عالم قَطرة ←</Link></div>
-          <nav aria-label="روابط التذييل" className="q-footer-nav"><Link href="/store">{t('store')}</Link><Link href="/illustrated-recipes">الوصفات المصوّرة</Link><Link href="/signature">عالم قَطرة Signature</Link><Link href="/academy">أكاديمية التحضير</Link><Link href="/xbloom">{t('xbloom')}</Link><Link href="/subscriptions">{t('subscriptions')}</Link><Link href="/favorites">{t('favorites')}</Link></nav>
+    <footer className="foot">
+      <div className="wrap">
+        <div className="foot-top">
+          <div className="foot-brand"><QatraMark size={44} /><span>قَطرة</span></div>
+          <nav aria-label={ar ? 'روابط الموقع' : 'Site links'}>
+            <Link href="/store">{t('recipes')}</Link>
+            <Link href="/xbloom">{t('xbloom')}</Link>
+            <Link href="/illustrated-recipes">{ar ? 'البطاقات المصوّرة' : 'Recipe cards'}</Link>
+            <Link href="/academy">{ar ? 'تعلّم التحضير' : 'Learn'}</Link>
+            <Link href="/subscriptions">{ar ? 'العضوية' : 'Membership'}</Link>
+            <Link href="/favorites">{t('favorites')}</Link>
+          </nav>
         </div>
-        <div className="q-footer-bottom">© {new Date().getFullYear()} قَطرة. جميع الحقوق محفوظة.</div>
+        <p>© {new Date().getFullYear()} قَطرة</p>
       </div>
     </footer>
   );

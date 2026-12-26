@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Crown, Heart, ShoppingBag, LogOut, Shield } from 'lucide-react';
+import { LogOut } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAppStore, useHydrated } from '@/lib/app-store';
 
@@ -16,100 +16,22 @@ export default function ProfilePage() {
   const subscriptionEndsAt = useAppStore((s) => s.subscriptionEndsAt);
   const logout = useAppStore((s) => s.logout);
 
-  if (!hydrated) {
-    return (
-      <div className="max-w-3xl mx-auto px-6 py-12">
-        <div className="skeleton h-96 rounded-3xl" />
-      </div>
-    );
-  }
+  if (!hydrated) return <div className="section page-top"><div className="wrap"><div className="rcard-ghost" /></div></div>;
+  if (!user) return <div className="wrap page-top empty"><h1>سجّل الدخول لترى حسابك</h1><Link href="/login" className="btn2">تسجيل الدخول</Link></div>;
 
-  if (!user) {
-    return (
-      <div className="max-w-md mx-auto text-center py-20 px-6">
-        <p className="mb-6 text-lg">يجب تسجيل الدخول أولاً</p>
-        <Link href="/login" className="btn btn-primary px-10 py-3">تسجيل الدخول</Link>
-      </div>
-    );
-  }
-
-  const handleLogout = () => {
-    logout();
-    toast.success('تم تسجيل الخروج');
-    router.push('/');
-  };
+  const handleLogout = () => { logout(); toast.success('تم تسجيل الخروج'); router.push('/'); };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 py-12">
-      <div className="card p-10 rounded-3xl">
-        <div className="flex items-center gap-6 mb-10">
-          <div className="w-20 h-20 rounded-full bg-[var(--accent)] flex items-center justify-center text-[oklch(99%_0.005_70)] text-4xl font-bold">
-            {user.name?.[0] || 'م'}
-          </div>
-          <div className="flex-1">
-            <h1 className="text-4xl tracking-tighter font-bold">{user.name}</h1>
-            <p className="text-[var(--muted-foreground)]">{user.email}</p>
-            {user.role === 'admin' && (
-              <span className="inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full bg-[var(--accent)]/20 text-[var(--accent)] text-xs font-semibold">
-                <Shield className="w-3.5 h-3.5" /> مدير
-              </span>
-            )}
-          </div>
-          <button
-            onClick={handleLogout}
-            className="btn btn-secondary text-sm text-red-600 flex items-center gap-2"
-          >
-            <LogOut className="w-4 h-4" /> خروج
-          </button>
+    <section className="section page-top">
+      <div className="wrap me">
+        <header className="page-head"><h1>أهلًا {user.name}</h1><p dir="ltr">{user.email}</p></header>
+        <div className="me-grid">
+          <Link href="/subscriptions" className="me-tile"><span>العضوية</span><strong>{subscription === 'none' ? 'بلا عضوية' : subscription === 'monthly' ? 'شهرية' : 'سنوية'}</strong>{subscription !== 'none' && subscriptionEndsAt && <small>حتى {new Date(subscriptionEndsAt).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn')}</small>}</Link>
+          <Link href="/favorites" className="me-tile"><span>المفضلة</span><strong>{favorites.length}</strong></Link>
+          <Link href="/store" className="me-tile"><span>وصفات في حسابك</span><strong>{purchases.length}</strong></Link>
         </div>
-
-        <div className="grid md:grid-cols-3 gap-6">
-          <div className="p-6 bg-[var(--secondary)] rounded-2xl">
-            <h3 className="font-semibold mb-3 flex items-center gap-2 text-sm">
-              <Crown className="w-4 h-4 text-[var(--accent)]" /> اشتراكي
-            </h3>
-            {subscription !== 'none' ? (
-              <>
-                <p className="text-xl font-bold text-[var(--accent)]">
-                  {subscription === 'monthly' ? 'الخطة الشهرية' : 'الخطة السنوية'}
-                </p>
-                {subscriptionEndsAt && (
-                  <p className="text-xs text-[var(--muted-foreground)] mt-1">
-                    نشط حتى {new Date(subscriptionEndsAt).toLocaleDateString('ar-SA')}
-                  </p>
-                )}
-              </>
-            ) : (
-              <>
-                <p className="text-lg font-bold text-[var(--muted-foreground)]">لا يوجد اشتراك</p>
-                <Link href="/subscriptions" className="text-xs text-[var(--accent)] underline">ابدأ الآن</Link>
-              </>
-            )}
-          </div>
-
-          <div className="p-6 bg-[var(--secondary)] rounded-2xl">
-            <h3 className="font-semibold mb-3 flex items-center gap-2 text-sm">
-              <ShoppingBag className="w-4 h-4 text-[var(--accent)]" /> الوصفات المشتراة
-            </h3>
-            <p className="text-4xl font-bold">{purchases.length}</p>
-          </div>
-
-          <div className="p-6 bg-[var(--secondary)] rounded-2xl">
-            <h3 className="font-semibold mb-3 flex items-center gap-2 text-sm">
-              <Heart className="w-4 h-4 text-[var(--accent)]" /> المفضلة
-            </h3>
-            <p className="text-4xl font-bold">{favorites.length}</p>
-          </div>
-        </div>
-
-        <div className="mt-8 pt-8 border-t border-[var(--border)] flex flex-wrap gap-4">
-          <Link href="/favorites" className="btn btn-secondary flex-1 text-center min-w-40">المفضلة</Link>
-          <Link href="/subscriptions" className="btn btn-secondary flex-1 text-center min-w-40">إدارة الاشتراك</Link>
-          {user.role === 'admin' && (
-            <Link href="/admin" className="btn btn-gold flex-1 text-center min-w-40">لوحة التحكم</Link>
-          )}
-        </div>
+        <div className="after">{user.role === 'admin' && <Link href="/admin" className="btn2">لوحة التحكم</Link>}<button type="button" className="link2" onClick={handleLogout}><LogOut size={17} /> تسجيل الخروج</button></div>
       </div>
-    </div>
+    </section>
   );
 }
