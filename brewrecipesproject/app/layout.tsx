@@ -1,21 +1,16 @@
 import type { Metadata } from "next";
-import { Tajawal, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Alexandria, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
-import "./redesign.css";
-import "./editorial.css";
-import "./editorial-platform.css";
-import "./illustrated-recipes.css";
-import "./signature.css";
-import "./signature-platform.css";
+import "./qatra.css";
 import { Toaster } from "sonner";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { LanguageProvider } from "./components/LanguageProvider";
 import SiteFrame from "./components/SiteFrame";
+import { SITE_URL } from "@/lib/site";
 
-const tajawal = Tajawal({
+const alexandria = Alexandria({
   subsets: ["arabic", "latin"],
   variable: "--font-heading",
-  weight: ["700", "800", "900"],
   display: "swap",
 });
 
@@ -26,18 +21,14 @@ const plexArabic = IBM_Plex_Sans_Arabic({
   display: "swap",
 });
 
+const description = "وصفات قهوة مختصة بمقادير محسوبة: V60 وكيمكس وكاليتا وأوريغامي وإسبريسو وكولد برو، وبطاقات جاهزة لمكينة xBloom.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: "قَطرَة | دليل التقطير اليدوي",
-  description: "وصفات دقيقة للقهوة المقطرة — V60، كيميكس، وكاليتا ويف — بأوزان وحرارة وتوقيت مضبوط لكل صبة، لكوب متوازن في كل مرة.",
-  icons: {
-    icon: "/favicon.ico",
-  },
-  openGraph: {
-    title: "قَطرَة - دليل التقطير اليدوي",
-    description: "وصفات دقيقة للقهوة المقطرة بأوزان وحرارة وتوقيت مضبوط لكل صبة.",
-    images: [{ url: "/og-image.jpg" }],
-  },
+  metadataBase: new URL(SITE_URL),
+  title: "قَطرة | وصفات القهوة المختصة",
+  description,
+  openGraph: { type: "website", locale: "ar_SA", siteName: "قَطرة", title: "قَطرة | وصفات القهوة المختصة", description, images: [{ url: "/og-image.jpg", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
@@ -47,7 +38,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ar" dir="rtl" suppressHydrationWarning>
-      <body className={`${tajawal.variable} ${plexArabic.variable} font-sans antialiased bg-[var(--background)]`}>
+      <body className={`${alexandria.variable} ${plexArabic.variable} font-sans antialiased bg-[var(--background)]`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="light"

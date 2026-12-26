@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
+import { worldStyle } from '@/lib/worlds';
 import { useAppStore, ADMIN_EMAIL } from '@/lib/app-store';
 
 export default function LoginPage() {
@@ -30,20 +31,13 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-[80dvh] flex items-center justify-center px-6">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-10">
-          <div className="mx-auto w-14 h-14 rounded-2xl bg-[var(--accent)] flex items-center justify-center mb-6">
-            <span className="text-[oklch(99%_0.005_70)] text-3xl">☕</span>
-          </div>
-          <h1 className="text-4xl tracking-tighter font-bold">مرحباً بعودتك</h1>
-          <p className="text-[var(--muted-foreground)] mt-2">سجل الدخول للوصول إلى وصفاتك</p>
-        </div>
-
-        <form onSubmit={handleLogin} className="card p-8 rounded-3xl space-y-6">
-          <div>
-            <label className="block text-sm mb-2">البريد الإلكتروني</label>
-            <input
+    <section className="auth" style={worldStyle('peach')}>
+      <div className="auth-art"><img src="/images/brewers/chemex.webp" alt="إبريق كيمكس فيه قهوة" width={1000} height={1200} /></div>
+      <div className="auth-side">
+        <h1>أهلًا بعودتك</h1>
+        <p>ادخل لتصل إلى مفضلتك ووصفاتك.</p>
+        <form onSubmit={handleLogin} className="auth-form">
+          <label><span>البريد الإلكتروني</span><input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -51,12 +45,9 @@ export default function LoginPage() {
               placeholder="you@example.com"
               required
               autoComplete="email"
-            />
-          </div>
+            /></label>
 
-          <div>
-            <label className="block text-sm mb-2">كلمة المرور</label>
-            <input
+          <label><span>كلمة المرور</span><input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -64,10 +55,9 @@ export default function LoginPage() {
               placeholder="••••••••"
               required
               autoComplete="current-password"
-            />
-          </div>
+            /></label>
 
-          <button type="submit" className="btn btn-gold w-full py-4 text-lg">
+          <button type="submit" className="btn2">
             تسجيل الدخول
           </button>
 
@@ -81,6 +71,6 @@ export default function LoginPage() {
           </p>
         </form>
       </div>
-    </div>
+    </section>
   );
 }

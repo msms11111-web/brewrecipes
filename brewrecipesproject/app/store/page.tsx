@@ -4,7 +4,9 @@ import StoreClient from '../components/StoreClient';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'المتجر | قَطرَة',
+  title: 'مكتبة وصفات القهوة | قَطرة',
+  description: 'وصفات قهوة مختصة لأدوات V60 وكيمكس وكاليتا وأوريغامي وإسبريسو وكولد برو، بمقادير وحرارة ووقت لكل وصفة.',
+  alternates: { canonical: '/store' },
 };
 
 export default async function StorePage({

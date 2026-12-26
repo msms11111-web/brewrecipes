@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
+import { worldStyle } from '@/lib/worlds';
 import { useAppStore } from '@/lib/app-store';
 
 export default function RegisterPage() {
@@ -35,39 +36,29 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-[80dvh] flex items-center justify-center px-6">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-10">
-          <h1 className="text-4xl tracking-tighter font-bold">انضم إلى قَطرَة</h1>
-          <p className="text-[var(--muted-foreground)] mt-2">ابدأ رحلتك مع أفضل وصفات القهوة</p>
-        </div>
-
-        <form onSubmit={handleRegister} className="card p-8 rounded-3xl space-y-6">
-          <div>
-            <label className="block text-sm mb-2">الاسم الكامل</label>
-            <input
+    <section className="auth" style={worldStyle('currant')}>
+      <div className="auth-art"><img src="/images/brewers/origami.webp" alt="مقطّرة أوريغامي مرجانية" width={1000} height={1200} /></div>
+      <div className="auth-side">
+        <h1>افتح حسابك</h1>
+        <p>احفظ وصفاتك المفضلة وارجع لها وقت التحضير.</p>
+        <form onSubmit={handleRegister} className="auth-form">
+          <label><span>الاسم الكامل</span><input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
               className="input"
               required
               autoComplete="name"
-            />
-          </div>
-          <div>
-            <label className="block text-sm mb-2">البريد الإلكتروني</label>
-            <input
+            /></label>
+          <label><span>البريد الإلكتروني</span><input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="input"
               required
               autoComplete="email"
-            />
-          </div>
-          <div>
-            <label className="block text-sm mb-2">كلمة المرور</label>
-            <input
+            /></label>
+          <label><span>كلمة المرور</span><input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -75,10 +66,9 @@ export default function RegisterPage() {
               placeholder="••••••••"
               required
               autoComplete="new-password"
-            />
-          </div>
+            /></label>
 
-          <button type="submit" className="btn btn-gold w-full py-4 text-lg">
+          <button type="submit" className="btn2">
             إنشاء حساب
           </button>
 
@@ -87,6 +77,6 @@ export default function RegisterPage() {
           </p>
         </form>
       </div>
-    </div>
+    </section>
   );
 }
